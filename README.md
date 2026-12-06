@@ -1,4 +1,4 @@
-# MyHomepage
+# HomePage
 
 一个简洁、现代、可直接本地打开的个人浏览器导航首页。使用原生 HTML、CSS 和 JavaScript，无后端、无第三方运行库、无需安装或构建。
 

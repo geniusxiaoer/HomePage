@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="MyHomepage — 让每一次出发，都简单一点。个人浏览器导航首页。">
-  <title>MyHomepage · 你的日常，从这里开始</title>
+  <meta name="description" content="HomePage — 让每一次出发，都简单一点。个人浏览器导航首页。">
+  <title>HomePage · 你的日常，从这里开始</title>
   <link rel="icon" href="assets/site-icon.jpg" type="image/jpeg">
   <link rel="stylesheet" href="styles.css">
   <script defer src="core.js"></script>
@@ -14,7 +14,7 @@
 <body>
   <div class="wallpaper" aria-hidden="true"></div>
   <header class="topbar">
-    <a class="brand" href="./index.html" aria-label="MyHomepage 首页"><img class="brand-mark brand-image" src="assets/site-icon.jpg" alt="" width="27" height="27"><span>MyHomepage</span></a>
+    <a class="brand" href="./index.html" aria-label="HomePage 首页"><img class="brand-mark brand-image" src="assets/site-icon.jpg" alt="" width="27" height="27"><span>HomePage</span></a>
     <div class="top-actions"><button class="icon-button" id="theme-toggle" aria-label="切换深色模式" title="切换深色模式"></button><span class="divider"></span><button class="quiet-button" id="settings-open"><span data-icon="settings"></span> 个性化</button></div>
   </header>
   <main>
@@ -42,7 +42,7 @@
     <section class="setting-section"><h3>背景风格</h3><div class="background-options"><button class="background-swatch plain" data-background="plain"><span>纯净</span></button><button class="background-swatch mist" data-background="mist"><span>晨雾</span></button><button class="background-swatch dusk" data-background="dusk"><span>暮色</span></button></div><label class="upload-button" for="background-file"><span data-icon="image"></span>上传自己的图片<input type="file" id="background-file" accept="image/jpeg,image/png,image/webp" class="sr-only"></label><p class="help">JPG、PNG 或 WebP，最大 10 MB；图片会自动压缩并保存在本机。</p><button class="text-button" id="remove-background" hidden>移除自定义背景</button></section>
     <section class="setting-section"><h3>使用习惯</h3><label class="switch-row" for="new-tab"><span>在新标签页打开搜索和网站</span><input id="new-tab" type="checkbox" role="switch"></label></section>
     <section class="setting-section"><h3>配置与备份</h3><p class="help">网站和外观仅保存在当前浏览器。导出一份，换设备也能带走。</p><div class="backup-buttons"><button id="export-config" class="secondary-button"><span data-icon="download"></span>导出 JSON</button><label class="secondary-button" for="import-file"><span data-icon="upload"></span>导入 JSON<input class="sr-only" id="import-file" type="file" accept=".json,application/json"></label></div></section>
-    <div class="settings-bottom"><span>MyHomepage <small>2.0</small></span><span>少一点干扰，多一点可能。</span></div>
+    <div class="settings-bottom"><span>HomePage <small>2.0</small></span><span>少一点干扰，多一点可能。</span></div>
   </dialog>
   <dialog id="confirm-dialog" class="confirm-dialog"><h2 id="confirm-title">确认操作</h2><p id="confirm-message"></p><div class="dialog-actions"><button class="secondary-button" id="confirm-cancel">取消</button><button class="primary-button" id="confirm-ok">确认</button></div></dialog>
   <div id="toast" role="status" aria-live="polite"></div>

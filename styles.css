@@ -113,3 +113,10 @@ body.editing .site-card{touch-action:none}
 .site-description{font-size:11px;line-height:1.45;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;margin-top:3px}
 .add-card{min-height:70px;font-size:12px}
 @media(max-width:700px){.site-link,.site-card:has(.drag-handle) .site-link{gap:7px;padding:11px 26px 11px 9px}.site-name{font-size:12px}.site-icon{width:22px;height:22px}.site-icon img{width:17px;height:17px}}
+
+/* Bring the content upward while leaving room for the character. */
+.topbar{padding-top:10px;padding-bottom:10px}
+.hero{padding-top:58px;padding-bottom:10px}
+.bookmarks{margin-top:12px}
+.bookmark-toolbar{padding-top:2px;padding-bottom:12px}
+@media(max-width:700px){.topbar{padding-top:8px;padding-bottom:8px}.hero{padding-top:2px;padding-bottom:10px;row-gap:80px}}

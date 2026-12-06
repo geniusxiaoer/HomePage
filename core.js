@@ -27,7 +27,7 @@
       if (!Array.isArray(raw.sites)) fail('网站列表格式不正确。');
       raw = { ...raw, version: 1, categories: [{ id: uid(), name: '全部网站', icon: 'folder', sites: raw.sites }] };
     }
-    if (!raw || raw.version !== 1 || !Array.isArray(raw.categories)) fail('不是受支持的 MyHomepage 配置（支持版本 1 和 2）。');
+    if (!raw || raw.version !== 1 || !Array.isArray(raw.categories)) fail('不是受支持的 HomePage 配置（支持版本 1 和 2）。');
     if (raw.categories.length < 1 || raw.categories.length > 40) fail('分类数量须在 1–40 之间。');
     const ids = new Set();
     const id = value => { if (typeof value !== 'string' || !/^[\w-]{1,100}$/.test(value) || ids.has(value)) fail('配置中存在无效或重复的 ID。'); ids.add(value); return value; };
