@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="MyHomepage — 让每一次出发，都简单一点。个人浏览器导航首页。">
+  <title>MyHomepage · 你的日常，从这里开始</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="core.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="wallpaper" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="./index.html" aria-label="MyHomepage 首页"><span class="brand-mark">m<span>·</span></span><span>MyHomepage</span></a>
+    <div class="top-actions"><button class="icon-button" id="theme-toggle" aria-label="切换深色模式" title="切换深色模式"></button><span class="divider"></span><button class="quiet-button" id="settings-open"><span data-icon="settings"></span> 个性化</button></div>
+  </header>
+  <main>
+    <section class="hero" aria-label="时间和搜索">
+      <div class="date" id="date"></div>
+      <div class="clock" id="clock" aria-label="当前时间"></div>
+      <h1 id="greeting">你好，今天想探索什么？</h1>
+      <form id="search-form" class="search-box" role="search">
+        <label class="engine-picker"><span class="sr-only">搜索引擎</span><span id="engine-mark" aria-hidden="true">G</span><select id="engine" aria-label="搜索引擎"><option value="google">Google</option><option value="baidu">百度</option><option value="bing">Bing</option></select><span data-icon="chevron" class="select-chevron"></span></label>
+        <span class="search-divider"></span><label class="sr-only" for="search-input">搜索内容</label><input id="search-input" autocomplete="off" placeholder="搜索一下，开启新的发现" type="search" required><kbd title="按 / 聚焦搜索">/</kbd><button class="search-submit" aria-label="搜索" type="submit"><span data-icon="search"></span></button>
+      </form>
+      <div class="search-note">一个入口，连接你的整个世界</div>
+    </section>
+    <section class="bookmarks" aria-label="常用网站">
+      <div class="bookmark-toolbar"><div class="tabs" id="categories" role="tablist" aria-label="网站分类"></div><div class="bookmark-actions"><button class="icon-button" id="category-add" aria-label="添加分类" title="添加分类"><span data-icon="folderPlus"></span></button><button class="quiet-button" id="edit-toggle" aria-pressed="false"><span data-icon="edit"></span><span>编辑</span></button></div></div>
+      <div class="section-caption"><span id="category-caption"></span><button id="category-edit" class="text-button">编辑分类</button></div>
+      <div id="sites" class="site-grid" role="tabpanel" aria-label="分类中的网站"></div>
+      <p id="edit-hint" class="edit-hint" hidden>拖动手柄调整顺序；将网站拖到分类上可移动分类。手柄聚焦后也可按 Alt + 方向键排序。</p>
+    </section>
+  </main>
+  <footer><span class="footer-dot"></span>为专注留白，为灵感留门。<span class="footer-right">属于你的起始页<span class="small-separator">/</span><button id="footer-settings">随心定制</button></span></footer>
+  <dialog id="editor-dialog" class="editor-dialog"><form id="editor-form"><div class="dialog-heading"><div><span class="eyebrow">YOUR SPACE</span><h2 id="editor-title">添加网站</h2></div><button type="button" class="icon-button" data-close aria-label="关闭"><span data-icon="close"></span></button></div><div id="editor-fields"></div><p id="editor-error" class="error" role="alert"></p><div class="dialog-actions"><button type="button" class="danger-button" id="delete-item">删除</button><span class="spacer"></span><button type="button" class="secondary-button" data-close>取消</button><button class="primary-button" type="submit">保存</button></div></form></dialog>
+  <dialog id="settings-dialog" class="settings-dialog"><div class="dialog-heading"><div><span class="eyebrow">MAKE IT YOURS</span><h2>让首页，更像你</h2><p>简单设置，舒适一整天。</p></div><button class="icon-button" data-close aria-label="关闭"><span data-icon="close"></span></button></div>
+    <section class="setting-section"><h3>外观模式</h3><div class="segmented" id="theme-options"><button data-theme="light"><span data-icon="sun"></span>浅色</button><button data-theme="dark"><span data-icon="moon"></span>深色</button><button data-theme="system"><span data-icon="monitor"></span>跟随系统</button></div></section>
+    <section class="setting-section"><h3>背景风格</h3><div class="background-options"><button class="background-swatch plain" data-background="plain"><span>纯净</span></button><button class="background-swatch mist" data-background="mist"><span>晨雾</span></button><button class="background-swatch dusk" data-background="dusk"><span>暮色</span></button></div><label class="upload-button" for="background-file"><span data-icon="image"></span>上传自己的图片<input type="file" id="background-file" accept="image/jpeg,image/png,image/webp" class="sr-only"></label><p class="help">JPG、PNG 或 WebP，最大 10 MB；图片会自动压缩并保存在本机。</p><button class="text-button" id="remove-background" hidden>移除自定义背景</button></section>
+    <section class="setting-section"><h3>使用习惯</h3><label class="switch-row" for="new-tab"><span>在新标签页打开搜索和网站</span><input id="new-tab" type="checkbox" role="switch"></label></section>
+    <section class="setting-section"><h3>配置与备份</h3><p class="help">网站、分类和外观仅保存在当前浏览器。导出一份，换设备也能带走。</p><div class="backup-buttons"><button id="export-config" class="secondary-button"><span data-icon="download"></span>导出 JSON</button><label class="secondary-button" for="import-file"><span data-icon="upload"></span>导入 JSON<input class="sr-only" id="import-file" type="file" accept=".json,application/json"></label></div></section>
+    <div class="settings-bottom"><span>MyHomepage <small>1.0</small></span><span>少一点干扰，多一点可能。</span></div>
+  </dialog>
+  <dialog id="confirm-dialog" class="confirm-dialog"><h2 id="confirm-title">确认操作</h2><p id="confirm-message"></p><div class="dialog-actions"><button class="secondary-button" id="confirm-cancel">取消</button><button class="primary-button" id="confirm-ok">确认</button></div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
