@@ -57,3 +57,36 @@ main{width:calc(100% - clamp(40px,8vw,240px));max-width:2200px}
 .search-character{position:absolute;bottom:calc(100% - 8px);left:50%;transform:translateX(-50%);width:190px;height:auto;max-width:none;pointer-events:none;user-select:none;z-index:1}
 @media(min-width:2000px){.hero{padding-top:132px}.search-character{width:220px}}
 @media(max-width:700px){.hero{padding-top:8px;row-gap:102px}.search-character{width:160px}}
+
+/* Compact UI with exactly seven desktop shortcuts per row. */
+main{width:calc(100% - 64px);max-width:1440px}
+.topbar{padding:16px max(32px,calc((100vw - 1440px)/2))}
+.brand{font-size:14px;gap:8px}.brand-mark{width:27px;height:27px;font-size:22px;border-radius:8px}
+.top-actions{gap:10px}.icon-button{width:32px;height:32px;border-radius:8px}
+.quiet-button{min-height:32px;padding:6px 9px;font-size:13px}
+.hero{grid-template-columns:140px minmax(0,1fr);column-gap:24px;padding:90px 0 16px}
+.clock{font-size:32px;letter-spacing:-1px}.date{font-size:12px;min-height:18px}
+.search-box{max-width:660px;padding:4px 6px 4px 13px;gap:10px;border-radius:12px}
+#search-input{height:34px;font-size:14px}.engine-picker select{font-size:13px;padding:8px 0}
+#engine-mark{font-size:20px}.search-submit{width:34px;height:34px;border-radius:9px}
+.search-character{width:150px;bottom:calc(100% - 6px)}
+.bookmarks{margin:20px auto 24px}.bookmark-toolbar{padding:4px 0 16px}
+.sites-heading h2{font-size:20px;margin:4px 0 6px}.sites-heading .eyebrow{font-size:10px;letter-spacing:1.5px}
+.heading-star{font-size:18px}#site-count{font-size:12px}
+.site-grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:14px}
+.site-card,.site-link,.add-card{border-radius:12px}
+.site-link{min-height:128px;padding:17px 16px}.add-card{min-height:128px;font-size:12px;gap:9px}
+.site-icon{width:34px;height:34px;border-radius:9px;margin-bottom:12px}
+.site-icon img{width:24px;height:24px}.site-icon .initial{font-size:18px}
+.site-name{font-size:14px}.site-description{font-size:12px;margin-top:4px}
+.card-edit{width:27px;height:27px;top:4px;right:4px}
+.primary-button,.secondary-button,.danger-button{min-height:36px;padding:8px 13px;font-size:13px;border-radius:8px}
+dialog{width:min(420px,calc(100% - 32px));padding:23px;border-radius:17px}
+h2{font-size:21px}.dialog-heading{margin-bottom:18px}.setting-section{padding:16px 0}
+.form-field{margin:14px 0}.form-field input,.form-field select{padding:9px 10px;min-height:38px}
+.background-swatch{height:58px}.segmented button{padding:8px 4px}.dialog-actions{margin-top:20px}
+footer{padding:18px 32px;font-size:11px}
+@media(max-width:1100px){.site-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:800px){main{width:calc(100% - 40px)}.topbar{padding:14px 20px}.site-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.hero{grid-template-columns:120px minmax(0,1fr);column-gap:16px}}
+@media(max-width:700px){main{width:calc(100% - 32px)}.hero{grid-template-columns:1fr 1fr;padding:6px 0 14px;row-gap:84px}.search-character{width:130px}.site-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.site-link{padding:15px 12px}.site-link,.add-card{min-height:122px}.sites-heading h2{font-size:18px}.bookmark-actions .primary-button{padding:8px 10px}}
+@media(max-width:420px){.site-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
