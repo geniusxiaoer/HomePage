@@ -90,3 +90,5 @@ footer{padding:18px 32px;font-size:11px}
 @media(max-width:800px){main{width:calc(100% - 40px)}.topbar{padding:14px 20px}.site-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.hero{grid-template-columns:120px minmax(0,1fr);column-gap:16px}}
 @media(max-width:700px){main{width:calc(100% - 32px)}.hero{grid-template-columns:1fr 1fr;padding:6px 0 14px;row-gap:84px}.search-character{width:130px}.site-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.site-link{padding:15px 12px}.site-link,.add-card{min-height:122px}.sites-heading h2{font-size:18px}.bookmark-actions .primary-button{padding:8px 10px}}
 @media(max-width:420px){.site-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.brand-image{display:block;object-fit:cover;padding:0;flex-shrink:0}
