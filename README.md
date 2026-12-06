@@ -2,7 +2,7 @@
 
 一个简洁、现代、可直接本地打开的个人浏览器导航首页。使用原生 HTML、CSS 和 JavaScript，无后端、无第三方运行库、无需安装或构建。
 
-当前版本：2.0。全部网站平铺展示，移除分类管理；适配 2560 × 1600 大屏，加入淡紫色主题、星星和原创猫咪贴纸。
+当前版本：2.0。全部网站平铺展示，移除分类管理；适配 2560 × 1600 大屏，加入淡紫色主题、星星和搜索框上方的人物贴图。
 
 ## 快速开始
 
@@ -92,7 +92,7 @@ MyHomepage/
 ├── core.js                     配置校验、网址校验与排序逻辑
 ├── app.js                      交互、存储、搜索、拖拽和图片处理
 ├── assets/favicon.svg          本站图标
-├── assets/star-cat.svg         原创猫咪星星贴纸
+├── assets/subaru-peek.png      搜索框上方人物贴图
 ├── tests/core.test.cjs          无依赖核心逻辑测试
 ├── preview-desktop.png         桌面实测截图
 ├── preview-tablet-dark.png     平板深色实测截图
