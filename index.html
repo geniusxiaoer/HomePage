@@ -29,10 +29,10 @@
       <div class="search-note">一个入口，连接你的整个世界</div>
     </section>
     <section class="bookmarks" aria-label="常用网站">
-      <div class="bookmark-toolbar"><div class="tabs" id="categories" role="tablist" aria-label="网站分类"></div><div class="bookmark-actions"><button class="icon-button" id="category-add" aria-label="添加分类" title="添加分类"><span data-icon="folderPlus"></span></button><button class="quiet-button" id="edit-toggle" aria-pressed="false"><span data-icon="edit"></span><span>编辑</span></button></div></div>
-      <div class="section-caption"><span id="category-caption"></span><button id="category-edit" class="text-button">编辑分类</button></div>
-      <div id="sites" class="site-grid" role="tabpanel" aria-label="分类中的网站"></div>
-      <p id="edit-hint" class="edit-hint" hidden>拖动手柄调整顺序；将网站拖到分类上可移动分类。手柄聚焦后也可按 Alt + 方向键排序。</p>
+      <div class="bookmark-toolbar"><div class="sites-heading"><span class="eyebrow">MY LITTLE UNIVERSE</span><h2>我的常用网站 <span class="heading-star" aria-hidden="true">✦</span></h2><span id="site-count"></span></div><div class="bookmark-actions"><button class="primary-button" id="site-add"><span data-icon="plus"></span>添加网站</button><button class="quiet-button" id="edit-toggle" aria-pressed="false"><span data-icon="edit"></span><span>编辑</span></button></div></div>
+      <div id="sites" class="site-grid" aria-label="全部网站"></div>
+      <p id="edit-hint" class="edit-hint" hidden>拖动手柄调整网站顺序；手柄聚焦后也可按 Alt + 方向键排序。</p>
+      <div class="anime-corner" aria-hidden="true"><div class="anime-note"><span>今日も、いい一日を。</span><small>今天也要遇见好事情 ✧</small></div><img src="assets/star-cat.svg" alt="" width="160" height="180"></div>
     </section>
   </main>
   <footer><span class="footer-dot"></span>为专注留白，为灵感留门。<span class="footer-right">属于你的起始页<span class="small-separator">/</span><button id="footer-settings">随心定制</button></span></footer>
@@ -41,8 +41,8 @@
     <section class="setting-section"><h3>外观模式</h3><div class="segmented" id="theme-options"><button data-theme="light"><span data-icon="sun"></span>浅色</button><button data-theme="dark"><span data-icon="moon"></span>深色</button><button data-theme="system"><span data-icon="monitor"></span>跟随系统</button></div></section>
     <section class="setting-section"><h3>背景风格</h3><div class="background-options"><button class="background-swatch plain" data-background="plain"><span>纯净</span></button><button class="background-swatch mist" data-background="mist"><span>晨雾</span></button><button class="background-swatch dusk" data-background="dusk"><span>暮色</span></button></div><label class="upload-button" for="background-file"><span data-icon="image"></span>上传自己的图片<input type="file" id="background-file" accept="image/jpeg,image/png,image/webp" class="sr-only"></label><p class="help">JPG、PNG 或 WebP，最大 10 MB；图片会自动压缩并保存在本机。</p><button class="text-button" id="remove-background" hidden>移除自定义背景</button></section>
     <section class="setting-section"><h3>使用习惯</h3><label class="switch-row" for="new-tab"><span>在新标签页打开搜索和网站</span><input id="new-tab" type="checkbox" role="switch"></label></section>
-    <section class="setting-section"><h3>配置与备份</h3><p class="help">网站、分类和外观仅保存在当前浏览器。导出一份，换设备也能带走。</p><div class="backup-buttons"><button id="export-config" class="secondary-button"><span data-icon="download"></span>导出 JSON</button><label class="secondary-button" for="import-file"><span data-icon="upload"></span>导入 JSON<input class="sr-only" id="import-file" type="file" accept=".json,application/json"></label></div></section>
-    <div class="settings-bottom"><span>MyHomepage <small>1.0</small></span><span>少一点干扰，多一点可能。</span></div>
+    <section class="setting-section"><h3>配置与备份</h3><p class="help">网站和外观仅保存在当前浏览器。导出一份，换设备也能带走。</p><div class="backup-buttons"><button id="export-config" class="secondary-button"><span data-icon="download"></span>导出 JSON</button><label class="secondary-button" for="import-file"><span data-icon="upload"></span>导入 JSON<input class="sr-only" id="import-file" type="file" accept=".json,application/json"></label></div></section>
+    <div class="settings-bottom"><span>MyHomepage <small>2.0</small></span><span>少一点干扰，多一点可能。</span></div>
   </dialog>
   <dialog id="confirm-dialog" class="confirm-dialog"><h2 id="confirm-title">确认操作</h2><p id="confirm-message"></p><div class="dialog-actions"><button class="secondary-button" id="confirm-cancel">取消</button><button class="primary-button" id="confirm-ok">确认</button></div></dialog>
   <div id="toast" role="status" aria-live="polite"></div>

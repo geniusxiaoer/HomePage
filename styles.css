@@ -23,3 +23,30 @@ footer{padding-top:22px;padding-bottom:20px}
 @media(max-width:1000px){main{width:calc(100% - 60px)}.hero{grid-template-columns:145px minmax(0,1fr);column-gap:24px;padding-top:14px}.site-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.bookmarks{margin-top:22px}}
 @media(max-width:700px){main{width:calc(100% - 36px)}.topbar{padding-top:16px;padding-bottom:16px}.hero{grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:14px 12px;padding:8px 0 20px}.clock{grid-column:1;grid-row:1;font-size:32px;letter-spacing:-1px}.date{grid-column:2;grid-row:1;text-align:right;font-size:12px}.search-box{grid-column:1 / -1;grid-row:2;margin:0;padding-left:13px}.bookmarks{margin-top:16px}.site-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.site-link,.add-card{min-height:140px}}
 @media(max-width:390px){.site-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Wide-screen starry pastel edition. */
+:root{--accent:#8270ae;--accent-soft:#eee9f7;--hover:#f1edf8;--bg:#f7f7fc;--line:#e6e3ef;--text:#383747;--muted:#7d7b8e}
+html[data-theme="dark"]{--accent:#b7a5e1;--accent-soft:#393348;--hover:#302c3e;--bg:#1c1a26;--surface:#262332;--line:#3c374d;--text:#eeebf7;--muted:#aaa2bf}
+body:not(.has-background) .wallpaper{background:radial-gradient(ellipse at 95% 0%,#dacff43b,transparent 40%),radial-gradient(ellipse at 0% 90%,#f8dce540,transparent 45%)}
+main{width:calc(100% - clamp(40px,8vw,240px));max-width:2200px}
+.hero{grid-template-columns:180px minmax(0,1fr);padding:8px 0 22px}
+.search-box{max-width:850px;margin-left:auto;margin-right:auto}
+.bookmark-toolbar{border:0;padding:6px 0 24px;align-items:center}
+.sites-heading h2{font-size:25px;margin:6px 0 8px;letter-spacing:.3px}
+.sites-heading .eyebrow{font-size:11px;letter-spacing:2px}
+#site-count{font-size:13px;color:var(--muted)}
+.heading-star{color:#c8aedf;font-size:23px;margin-left:5px}
+.site-grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:20px}
+.site-card{border-radius:18px}
+.site-card:hover{border-color:#b6a3d6;box-shadow:0 8px 24px #8270ae18}
+.site-name{font-size:15px}.site-description{font-size:13px}
+.site-link{min-height:160px;padding:24px}.add-card{min-height:160px}
+.site-icon{width:44px;height:44px;margin-bottom:16px;border-radius:13px}
+.anime-corner{display:flex;align-items:center;justify-content:flex-end;gap:10px;pointer-events:none;padding:30px 16px 0;opacity:.9}
+.anime-corner img{width:160px;height:180px;transform:rotate(5deg)}
+.anime-note{background:var(--surface);border:1px solid var(--line);border-radius:18px 18px 3px 18px;padding:17px 23px;transform:rotate(-3deg);color:var(--accent);box-shadow:var(--shadow)}
+.anime-note span{display:block;font-size:15px;letter-spacing:1px}.anime-note small{display:block;margin-top:8px;font-size:12px;color:var(--muted)}
+@media(min-width:2000px){.topbar{padding:30px max(60px,calc((100vw - 2200px)/2))}.hero{padding-top:16px;padding-bottom:30px}.site-grid{grid-template-columns:repeat(9,minmax(0,1fr));gap:24px}.site-link,.add-card{min-height:180px}.site-name{font-size:17px}.site-description{font-size:14px}.site-icon{width:48px;height:48px}.sites-heading h2{font-size:28px}.bookmarks{margin-top:32px}.anime-corner img{width:200px;height:225px}}
+@media(max-width:1000px){main{width:calc(100% - 48px)}.site-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.site-link{padding:20px 16px}.site-name{font-size:14px}.site-description{font-size:12px}}
+@media(max-width:700px){main{width:calc(100% - 32px)}.hero{grid-template-columns:1fr 1fr;padding:8px 0 20px}.site-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.sites-heading h2{font-size:20px}.sites-heading .eyebrow{font-size:9px;letter-spacing:1px}.bookmark-toolbar{gap:8px}.bookmark-actions .primary-button{padding:10px;font-size:13px}.site-link{padding:20px 12px}.site-link,.add-card{min-height:145px}.site-description{font-size:11px}.site-name{font-size:13px}.anime-corner{padding:24px 0 0}.anime-corner img{width:120px;height:135px}.anime-note{padding:12px 15px}.anime-note span{font-size:12px}}
+@media(max-width:420px){.site-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bookmark-actions .quiet-button span:last-child{display:none}}

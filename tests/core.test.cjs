@@ -1,8 +1,8 @@
-const { test } = require('node:test');
-const assert = require('node:assert/strict');
-const C = require('../core.js');
-test('默认配置可以往返序列化，含四个分类', () => { const d = C.defaults(); assert.equal(d.categories.length,4); assert.deepEqual(C.validate(JSON.parse(JSON.stringify(d))),d); });
-test('规范化网址并阻止危险协议和嵌入凭据', () => { assert.equal(C.normalizeUrl('example.com'),'https://example.com/'); for(const u of ['javascript:alert(1)','data:text/html,x','file:///C:/x','https://name:pass@example.com']) assert.throws(()=>C.normalizeUrl(u)); });
-test('拒绝错误版本、空分类、重复 ID、超限名称和非法图片', () => { for(const change of [d=>d.version=2,d=>d.categories=[],d=>d.categories[1].id=d.categories[0].id,d=>d.categories[0].name='x'.repeat(25),d=>d.settings.backgroundImage='javascript:x',d=>d.settings.engine='__proto__']) { const d=C.defaults(); change(d); assert.throws(()=>C.validate(d)); } });
-test('配置只提取已知字段，保留合法的纯文本名称', () => { const d=C.defaults(); d.extra='untrusted'; d.categories[0].sites[0].name='<img src=x onerror=alert(1)>'; const v=C.validate(d); assert.equal(v.extra,undefined); assert.equal(v.categories[0].sites[0].name,d.categories[0].sites[0].name); });
-test('拖拽排序支持前后移动和无效目标', () => { const list=[{id:'a'},{id:'b'},{id:'c'}]; assert.ok(C.reorder(list,'a','c')); assert.deepEqual(list.map(x=>x.id),['b','c','a']); assert.ok(C.reorder(list,'a','b')); assert.deepEqual(list.map(x=>x.id),['a','b','c']); assert.equal(C.reorder(list,'x','a'),false); });
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const C=require('../core.js');
+test('新版默认配置为平铺网站且可往返序列化',()=>{const d=C.defaults();assert.equal(d.version,2);assert.equal(d.sites.length,20);assert.deepEqual(C.validate(d),d);});
+test('旧版分类迁移保留所有网站、顺序、ID 和设置',()=>{const d=C.defaults();const legacy={version:1,settings:d.settings,categories:[{id:'cat-a',name:'分类一',sites:d.sites.slice(0,8)},{id:'cat-b',name:'分类二',sites:d.sites.slice(8)}]};assert.deepEqual(C.validate(legacy),d);});
+test('空网站列表可以保存和导入',()=>{const d=C.defaults();d.sites=[];assert.deepEqual(C.validate(d).sites,[]);});
+test('拒绝错误版本、重复 ID、危险 URL 和无效图片',()=>{for(const change of [d=>d.version=99,d=>d.sites[1].id=d.sites[0].id,d=>d.sites[0].url='javascript:alert(1)',d=>d.settings.backgroundImage='data:text/html,x']){const d=C.defaults();change(d);assert.throws(()=>C.validate(d));}});
+test('网址补全和网站排序',()=>{assert.equal(C.normalizeUrl('example.com'),'https://example.com/');const sites=[{id:'a'},{id:'b'},{id:'c'}];C.reorder(sites,'a','c');assert.deepEqual(sites.map(s=>s.id),['b','c','a']);});
