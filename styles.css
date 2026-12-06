@@ -3,3 +3,23 @@
 html[data-theme="dark"]{--bg:#171d1a;--surface:#222a25;--text:#e1e8e3;--muted:#9ca9a0;--line:#354039;--accent:#85b596;--accent-soft:#2c3c31;--hover:#2c352f;--shadow:0 8px 32px #00000009;--danger:#ed9898;color-scheme:dark}html[data-theme="dark"] .search-submit,html[data-theme="dark"] .primary-button{color:#15251b}body.has-background .wallpaper:after{content:"";position:absolute;inset:0;background:#f7f9f7a8}html[data-theme="dark"] body.has-background .wallpaper:after{background:#121c18b8}body.has-background .search-box,body.has-background .site-card{backdrop-filter:blur(18px);background:color-mix(in srgb,var(--surface) 86%,transparent)}body.has-background .add-card{background:color-mix(in srgb,var(--surface) 45%,transparent)}
 body{color:var(--text)}.tabs{overflow-y:hidden}.category-tab{margin-bottom:0}
 @media(min-width:1600px){.hero{padding-top:85px}.bookmarks{margin-top:75px}}@media(max-width:1000px){.site-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.tabs{gap:16px}.topbar{padding:24px 30px}main{width:calc(100% - 60px)}.hero{padding-top:35px}.bookmarks{margin-top:45px}}@media(max-width:700px){.topbar{padding:20px}.brand{font-size:14px}main{width:calc(100% - 36px)}.hero{padding-top:26px}.clock{font-size:73px}h1{font-size:17px;margin-bottom:27px}.search-box{padding-left:13px;gap:9px;border-radius:16px}.engine-picker{gap:4px}.engine-picker select{width:60px;font-size:13px}#engine-mark{font-size:20px;width:19px}.search-box kbd{display:none}.search-note{font-size:11px}.bookmark-toolbar{gap:7px}.tabs{gap:14px}.tab-button{font-size:13px;gap:5px}.tab-button svg{display:none}.bookmark-actions{gap:0}.bookmark-actions .quiet-button{padding:8px}.site-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.site-link{padding:18px 15px;min-height:140px}.add-card{min-height:140px}.site-name{font-size:13px}.site-description{font-size:11px}footer{padding:30px 20px 22px;font-size:11px}.footer-right{display:none}.card-edit{opacity:1}dialog{padding:24px}}@media(max-width:390px){.site-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.top-actions{gap:5px}.tabs{gap:10px}.bookmark-actions .quiet-button span:last-child{display:none}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+
+/* Compact utility header: keep the main canvas for website shortcuts. */
+.topbar{padding-top:20px;padding-bottom:20px}
+main{width:min(100% - 80px,1200px)}
+.hero{display:grid;grid-template-columns:180px minmax(0,1fr);grid-template-rows:auto auto;column-gap:36px;row-gap:4px;align-items:center;text-align:left;padding:18px 0 24px;border-bottom:1px solid var(--line)}
+.clock{grid-column:1;grid-row:1;font-size:42px;line-height:1.1;letter-spacing:-1.5px;margin:0}
+.date{grid-column:1;grid-row:2;font-size:13px;letter-spacing:.5px;min-height:20px}
+.hero h1,.search-note{display:none}
+.search-box{grid-column:2;grid-row:1 / 3;width:100%;max-width:760px;margin:0 0 0 auto;padding:6px 8px 6px 17px;border-radius:15px}
+.search-submit{width:40px;height:40px;border-radius:10px}
+.bookmarks{margin:24px auto 30px;max-width:none}
+.site-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.section-caption{margin:18px 0 16px}
+.site-link{min-height:155px}
+.add-card{min-height:155px}
+footer{padding-top:22px;padding-bottom:20px}
+@media(max-width:1100px){.site-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:1000px){main{width:calc(100% - 60px)}.hero{grid-template-columns:145px minmax(0,1fr);column-gap:24px;padding-top:14px}.site-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.bookmarks{margin-top:22px}}
+@media(max-width:700px){main{width:calc(100% - 36px)}.topbar{padding-top:16px;padding-bottom:16px}.hero{grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:14px 12px;padding:8px 0 20px}.clock{grid-column:1;grid-row:1;font-size:32px;letter-spacing:-1px}.date{grid-column:2;grid-row:1;text-align:right;font-size:12px}.search-box{grid-column:1 / -1;grid-row:2;margin:0;padding-left:13px}.bookmarks{margin-top:16px}.site-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.site-link,.add-card{min-height:140px}}
+@media(max-width:390px){.site-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
