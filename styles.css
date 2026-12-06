@@ -104,3 +104,12 @@ footer{padding:18px 32px;font-size:11px}
 body.editing .site-card{touch-action:none}
 .site-card:active{cursor:grabbing}.drop-target{box-shadow:0 0 0 3px var(--accent-soft)}
 @media(max-width:700px){.site-link,.site-card:has(.drag-handle) .site-link{min-height:72px;padding:12px 26px 12px 10px;gap:8px}.add-card{min-height:72px}.site-icon{width:26px;height:26px}.site-name{font-size:13px}}
+
+/* Smaller shortcut labels; keep full names and descriptions readable. */
+.site-link,.site-card:has(.drag-handle) .site-link{gap:8px;padding:12px 28px 12px 10px;min-height:70px;height:100%}
+.site-icon{width:24px;height:24px;border-radius:6px}
+.site-icon img{width:18px;height:18px}.site-icon .initial{font-size:15px}
+.site-name{font-size:12px;line-height:1.45;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+.site-description{font-size:11px;line-height:1.45;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;margin-top:3px}
+.add-card{min-height:70px;font-size:12px}
+@media(max-width:700px){.site-link,.site-card:has(.drag-handle) .site-link{gap:7px;padding:11px 26px 11px 9px}.site-name{font-size:12px}.site-icon{width:22px;height:22px}.site-icon img{width:17px;height:17px}}
