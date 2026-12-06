@@ -69,12 +69,12 @@
       img.onload = () => wrap.classList.add('loaded');
       img.onerror = () => { wrap.classList.remove('loaded'); img.remove(); };
       img.src = 'https://icons.duckduckgo.com/ip3/' + new URL(site.url).hostname + '.ico';
-      wrap.append(img); a.append(wrap, el('span', 'site-name', site.name), el('span', 'site-description', site.description || new URL(site.url).hostname));
+      wrap.append(img); const text = el('span', 'site-text'); text.append(el('span', 'site-name', site.name), el('span', 'site-description', site.description || new URL(site.url).hostname)); a.append(wrap, text);
       const b = el('button', 'icon-button card-edit'); b.innerHTML = icon('edit'); b.setAttribute('aria-label', '编辑 ' + site.name); b.onclick = () => openSite(site);
       card.append(a, b); if (editing) card.append(dragHandle('site', site.id)); $('#sites').append(card);
     });
     const add = el('button', 'add-card'); add.innerHTML = icon('plus'); add.append(el('span', '', '添加网站')); add.onclick = () => openSite(); $('#sites').append(add);
-    document.body.classList.toggle('editing', editing); $('#edit-toggle').setAttribute('aria-pressed', editing); $('#edit-toggle span:last-child').textContent = editing ? '完成' : '编辑'; $('#edit-hint').hidden = !editing;
+    document.body.classList.toggle('editing', editing); $('#edit-toggle').setAttribute('aria-pressed', editing); $('#edit-toggle span:last-child').textContent = editing ? '完成' : '编辑'; $('#edit-hint').hidden = false;
   }
   function setting(key, value) { const next = copy(); next.settings[key] = value; return commit(next); }
   function updateClock() { const now = new Date(); $('#clock').textContent = now.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit', hour12: false }); $('#date').textContent = now.toLocaleDateString('zh-CN', { month: 'long', day: 'numeric', weekday: 'long' }); const h = now.getHours(); $('#greeting').textContent = h < 6 ? '夜深了，别忘了好好休息' : h < 12 ? '早上好，开启充满可能的一天' : h < 18 ? '下午好，今天想探索什么？' : '晚上好，留一点时间给自己'; }
@@ -126,13 +126,20 @@
   };
   $('#remove-background').onclick = () => { const next = copy(); next.settings.backgroundImage = ''; next.settings.background = 'plain'; commit(next); };
   // Pointer Events cover mouse, pen and touch; handles leave normal scrolling intact.
-  let drag = null;
-  document.addEventListener('pointerdown', e => { const handle = e.target.closest('.drag-handle'); if (!handle || e.button !== 0) return; e.preventDefault(); handle.setPointerCapture(e.pointerId); drag = { handle, kind: handle.dataset.dragKind, id: handle.dataset.dragId, x: e.clientX, y: e.clientY, pointerId: e.pointerId, moved: false }; });
+  let drag = null, suppressClickUntil = 0;
+  document.addEventListener('dragstart', e => { if (e.target.closest('.site-card')) e.preventDefault(); });
+  document.addEventListener('click', e => { if (Date.now() < suppressClickUntil && e.target.closest('.site-card')) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+  document.addEventListener('pointerdown', e => {
+    const card = e.target.closest('.site-card'), handle = e.target.closest('.drag-handle');
+    if (!card || e.button !== 0 || drag || (e.target.closest('button') && !handle) || (e.pointerType === 'touch' && !editing)) return;
+    if (handle) e.preventDefault();
+    drag = { handle: card, id: card.dataset.siteId, x: e.clientX, y: e.clientY, pointerId: e.pointerId, moved: false };
+  });
   document.addEventListener('pointermove', e => {
     if (!drag || e.pointerId !== drag.pointerId) return;
     if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) return;
     e.preventDefault();
-    if (!drag.moved) { drag.moved = true; drag.source = drag.handle.closest('.site-card'); drag.source.classList.add('drag-source'); drag.ghost = el('div', 'drag-ghost', state.sites.find(s => s.id === drag.id).name); document.body.append(drag.ghost); }
+    if (!drag.moved) { drag.moved = true; drag.handle.setPointerCapture(e.pointerId); drag.source = drag.handle; drag.source.classList.add('drag-source'); drag.ghost = el('div', 'drag-ghost', state.sites.find(s => s.id === drag.id).name); document.body.append(drag.ghost); }
     drag.ghost.style.left = e.clientX + 14 + 'px'; drag.ghost.style.top = e.clientY + 14 + 'px';
     document.querySelectorAll('.drop-target').forEach(n => n.classList.remove('drop-target'));
     drag.target = document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-site-id]');
@@ -141,9 +148,10 @@
   }, { passive: false });
   function endDrag(cancel = false) {
     if (!drag) return; const d = drag; drag = null; d.ghost?.remove(); d.source?.classList.remove('drag-source'); document.querySelectorAll('.drop-target').forEach(n => n.classList.remove('drop-target'));
+    if (d.moved) suppressClickUntil = Date.now() + 400;
     if (cancel || !d.moved || !d.target) return;
-    const next = copy(); const changed = C.reorder(next.sites, d.id, d.target.dataset.siteId);
-    if (changed && commit(next)) toast('排列已保存');
+    const next = copy(); const changed = C.swap(next.sites, d.id, d.target.dataset.siteId);
+    if (changed && commit(next)) toast('已交换位置');
   }
   document.addEventListener('pointerup', () => endDrag()); document.addEventListener('pointercancel', () => endDrag(true));
   window.addEventListener('blur', () => endDrag(true));

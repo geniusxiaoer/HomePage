@@ -54,7 +54,13 @@
     if (from < 0 || to < 0 || from === to) return false;
     list.splice(to, 0, list.splice(from, 1)[0]); return true;
   }
-  const api = { uid, defaults, validate, normalizeUrl, reorder, engines };
+  function swap(list, fromId, toId) {
+    const from = list.findIndex(item => item.id === fromId), to = list.findIndex(item => item.id === toId);
+    if (from < 0 || to < 0 || from === to) return false;
+    [list[from], list[to]] = [list[to], list[from]];
+    return true;
+  }
+  const api = { uid, defaults, validate, normalizeUrl, reorder, swap, engines };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HomeCore = api;
 })(globalThis);

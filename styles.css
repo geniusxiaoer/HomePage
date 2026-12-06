@@ -92,3 +92,15 @@ footer{padding:18px 32px;font-size:11px}
 @media(max-width:420px){.site-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .brand-image{display:block;object-fit:cover;padding:0;flex-shrink:0}
+
+/* Flat shortcuts: favicon and title share one horizontal row. */
+.site-link,.site-card:has(.drag-handle) .site-link{flex-direction:row;align-items:center;gap:10px;min-height:76px;padding:14px 28px 14px 12px;user-select:none}
+.site-icon{width:30px;height:30px;flex-shrink:0;margin:0;border-radius:8px}
+.site-icon img{width:22px;height:22px}
+.site-text{display:flex;flex-direction:column;min-width:0;flex:1}
+.site-name{font-size:14px;line-height:1.4}.site-description{font-size:11px;line-height:1.4;margin-top:3px}
+.add-card{min-height:76px;flex-direction:row;gap:8px}
+.site-card>.drag-handle{top:auto;left:auto;right:4px;bottom:4px;padding:4px}
+body.editing .site-card{touch-action:none}
+.site-card:active{cursor:grabbing}.drop-target{box-shadow:0 0 0 3px var(--accent-soft)}
+@media(max-width:700px){.site-link,.site-card:has(.drag-handle) .site-link{min-height:72px;padding:12px 26px 12px 10px;gap:8px}.add-card{min-height:72px}.site-icon{width:26px;height:26px}.site-name{font-size:13px}}
